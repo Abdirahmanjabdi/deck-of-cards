@@ -1,6 +1,2 @@
-import requests
-
 class DeckAPIError(Exception):
-    """Custom exception for Deck API errors."""
-
-    
+    """Raised when the Deck of Cards API fails or returns an error."""
