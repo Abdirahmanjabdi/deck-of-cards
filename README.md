@@ -35,7 +35,7 @@ Run the tests (no internet needed): `pytest`
 - **Face down:** cards are logged by code so every move can be traced. In the API, `0` means 10, so `0H` is the 10 of Hearts.
 - **Pile order:** I checked that the API lists a pile from bottom to top.
 - **Errors:** the API can return status 200 with `"success": false`, so the SDK checks both and raises `DeckAPIError`.
-- **Retries:** only when the connection fails. Repeating a draw that reached the server could lose a card.
+- **Retries:** when the connection fails, or when the API says it's busy and gives a time to retry. Never when an answer is lost, because repeating a draw could lose a card.
 - **Who keeps the piles:** the game does, then compares them with the API at the end.
 
 ## Known limitation
